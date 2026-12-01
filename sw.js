@@ -1,11 +1,12 @@
 /* Service worker : rend l'application utilisable hors ligne.
-   À CHAQUE MISE EN LIGNE, change VERSION (ex. partcalc-1.0.2) ET CONFIG.version dans index.html :
+   À CHAQUE MISE EN LIGNE, change VERSION (ex. partcalc-1.1.0) ET CONFIG.version dans index.html :
    c'est ce qui déclenche la mise à jour sur le téléphone. */
-const VERSION = "partcalc-1.0.2";
+const VERSION = "partcalc-1.1.0";
 
 // Fichiers de « coquille » mis en cache à l'installation (tout ce qu'il faut pour démarrer sans réseau).
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./data/taux.json", "./fonts/inter.woff2",
-  "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/icon-180.png"];
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./data/taux.json", "./fonts/google-sans-flex.woff2",
+  "./icons/k2-icon.svg", "./icons/k2-icon-192.png", "./icons/k2-icon-512.png", "./icons/k2-icon-maskable-512.png", "./icons/k2-icon-180.png",
+  "./icons/k2-favicon.svg", "./icons/k2-favicon-32.png", "./icons/k2-logo-calcul.svg", "./icons/k2-logo-impression-4c.svg"];
 
 // Fichiers toujours relus sur le réseau d'abord (la page elle-même et les taux publiés, qui peuvent changer).
 const FRESH = ["/index.html", "/data/taux.json"];
