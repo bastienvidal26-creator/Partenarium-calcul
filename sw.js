@@ -1,7 +1,7 @@
 /* Service worker : rend l'application utilisable hors ligne.
    À CHAQUE MISE EN LIGNE, change VERSION (ex. partcalc-1.1.0) ET CONFIG.version dans index.html :
    c'est ce qui déclenche la mise à jour sur le téléphone. */
-const VERSION = "partcalc-1.1.0";
+const VERSION = "partcalc-1.1.1";
 
 // Fichiers de « coquille » mis en cache à l'installation (tout ce qu'il faut pour démarrer sans réseau).
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./data/taux.json", "./fonts/google-sans-flex.woff2",
@@ -18,7 +18,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   // supprime les caches des anciennes versions puis prend la main tout de suite
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith("partcalc-") && k !== VERSION).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
